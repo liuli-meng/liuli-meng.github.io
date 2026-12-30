@@ -1,83 +1,75 @@
-# 个人主页（Brittany Chiang 风格）
+# 琉璃的个人主页（GitHub Pages）
 
-纯 HTML/CSS/JS 的个人开发者主页，配色与布局借鉴了 GitHub 上最经典的开发者主页
-[bchiang7/v4](https://github.com/bchiang7/v4)（8,200+ star，原作者要求保留署名，已放在页脚和本文件里）。
-深色 navy 底 + 荧光绿点缀 + 等宽字体细节，无框架、无依赖，双击 `index.html` 就能打开。
+线上地址：<https://liuli-meng.github.io/>
 
-## 一、改成你的信息（两处）
+纯手写 HTML/CSS/JS，无框架、无构建步骤。布局与配色灵感来自
+[bchiang7/v4](https://github.com/bchiang7/v4)（深海军蓝底 + 荧光青绿点缀，页脚已保留署名）。
 
-**1. `js/main.js` 顶部的 CONFIG —— 最重要的一个**：
+## 文件结构
+
+- `index.html`：首页（首屏 + GitHub 统计 + 精选项目 + 关于我/今年足迹 + 博客摘要 + 联系）
+- `blog.html`：全部文章列表（支持按标签筛选）
+- `post.html?slug=文章slug`：文章阅读页（目录侧栏、上下篇、代码复制、giscus 评论）
+- `404.html`：找不到页面时的回退页
+- `css/style.css`：全站样式（三个 HTML 引用都带 `?v=20261230` 版本号防缓存，大改后可顺手改新日期）
+- `js/main.js`：首页配置、项目/统计数据拉取与兜底、打字机、滚动动画
+- `js/posts.js`：博客文章数据（新增文章就加在这里）
+- `js/blog.js`：文章列表/详情渲染、标签筛选、giscus 评论、全站导航交互
+- `tools/make_og_image.py`：重新生成社交分享卡片 `og-image.png`（依赖 Pillow）
+
+## 改个人信息 / 精选项目
+
+打开 `js/main.js` 顶部的 `CONFIG`：
 
 ```js
 const CONFIG = {
-  githubUser: '',                        // ← 填你的 GitHub 用户名，如 'pymili'
-  roles: ['大学生', '竞赛爱好者', '代码爱好者'],  // ← 首页打字机轮流显示的标签
-  github: 'https://github.com/你的用户名',
-  bilibili: 'https://space.bilibili.com/你的uid',
-  email: 'youremail@example.com'
+  githubUser: 'liuli-meng',
+  roles: ['工业机器人技术在读', '补天 SRC 漏洞挖掘', '开源小工具作者', 'AI 编程实践者'],
+  github: 'https://github.com/liuli-meng',
+  email: 'lcyxzl@gmail.com',            // 侧栏和底部按钮的链接与文字都会自动同步
+  maxRepos: 6,                          // 首页卡片数量
+  hideRepos: ['liuli-meng.github.io'],  // 主页仓库不作为项目卡片展示
+  featuredRepos: [                      // 按顺序置顶，没列进来的按最近推送时间排后面
+    'FluidSIM-P-zh_CN', 'agl-context-pro', 'ruanzhu-code-docx',
+    'kpl-manager', 'FileOrganizer', 'doudizhu-ai'
+  ]
 };
 ```
 
-- **填了 `githubUser`**：自动从 GitHub 官方接口拉取「公开仓库数 / 总 Star / 关注者 / 贡献」，
-  并按 Star 从高到低展示前 9 个仓库。以后推了新仓库页面自动更新，不用改代码。
-- **没填**：显示占位项目，直接改 `PLACEHOLDER_REPOS` 数组。
+- 想给项目换中文展示简介：改 `js/main.js` 里的 `DESC_MAP`（在线拉到 GitHub 数据也会优先用这里的中文简介）。
+- 项目有在线 demo（GitHub 仓库 Homepage 字段）时卡片自动出现「演示 ↗」。
+- 页面打开先用本地 `REPO_FALLBACK` / `STATS_FALLBACK` 秒开渲染，GitHub API 拉取成功后再刷新；接口请求带 8 秒超时，贡献热力图接口慢不会卡住项目列表。隔几个月推了新仓库可以顺手刷新一下这两个兜底数组。
 
-**2. `index.html` 里的文字**：
+## 写博客文章
 
-| 搜索 | 替换为 |
-|------|--------|
-| `琉璃` | 想显示的名字（现在用网名"琉璃"，要换成真名就全局替换） |
-| `大学生，喜欢把想法做成能用的东西...` | 你的自我介绍 |
-| `你好，我是琉璃...` | 关于我段落 |
-| 技术栈 chips | 你实际会的，不熟的删掉 |
+在 `js/posts.js` 的数组开头复制一段改：
 
-## 二、本地预览
+- `slug`：网址名（英文短横线命名，不重复），文章地址为 `post.html?slug=你的slug`
+- `title` / `date`（`YYYY-MM-DD`）/ `tags` / `excerpt`
+- `content`：HTML 片段，支持 `h2 / h3 / p / ul / li / code / pre / blockquote / a`
 
-双击 `index.html`。填了 `githubUser` 的话数据拉取需要联网。
+同时更新静态文件：
 
-## 三、写博客文章
+1. `rss.xml`：照格式加一个 `<item>`（`guid` 和 `link` 里的 slug 保持一致）
+2. `sitemap.xml`：加一条 `<url>`，顺手更新首页和 `blog.html` 的 `lastmod`
 
-文章数据都存在 `js/posts.js` 里，新增一篇 = 复制一段 `{ ... }` 改内容：
+评论区说明：使用 `giscus`，`data-mapping="specific"`，每篇文章用 `post/<slug>` 作为 `data-term`，
+因此不同文章有独立评论区（不会都串到 `/post.html` 同一个讨论串）。首次启用需要在
+<https://github.com/apps/giscus> 给本仓库安装 App；不想要评论把 `js/blog.js` 里 `COMMENTS.enabled` 改为 `false`。
 
-- `slug`：文章的网址名，如 `'my-first-post'`，别和已有的重复
-- `title` / `date` / `tags` / `excerpt`：标题、日期、标签、摘要
-- `content`：正文，是一段 HTML，能用 `h2 / h3 / p / ul / li / code / pre / blockquote / a`
-- **同时更新两处**：`rss.xml` 里照格式加一个 `<item>`（订阅源是静态文件，不会自动生成）；
-  `sitemap.xml` 里加一条 `<url>`（顺手改 lastmod，不改也不影响收录）
+## 本地预览与上线
 
-首页自动显示最新 3 篇，[blog.html](blog.html) 显示全部，点开进 `post.html?slug=文章名` 阅读。
-现在放的是 3 篇示例文章（对应 GitHub 上的真实项目），替换成你自己写的即可。
+建议起一个本地 HTTP 服务预览（比双击 `file://` 更接近线上行为）：
 
-## 五、评论与分享（已配置，差一步手动安装）
+```bash
+python -m http.server 8000
+# 浏览器打开 http://localhost:8000
+```
 
-**文章评论（giscus）**：数据存在本仓库的 GitHub Discussions 里，无广告、无第三方数据库。
-仓库已开启 Discussions，`js/blog.js` 里的 `COMMENTS` 配置也已填好 ID。
-**唯一要手动做的一步**：打开 <https://github.com/apps/giscus> → Install → 只勾选
-`liuli-meng.github.io` 这个仓库。装完评论立即可用；不想要评论就把 `COMMENTS.enabled` 改为 `false`。
+推送部署（`main` 分支即 GitHub Pages 源，推送后约 1 分钟生效）：
 
-**社交分享卡片**：分享到微信 / QQ / Twitter 会显示根目录的 `og-image.png`（1200×630）。
-想换图直接覆盖它，或改名字/配色后运行 `python tools/make_og_image.py` 重新生成。
-
-## 四、免费上线（三选一）
-
-**方式 A：GitHub Pages（推荐）**
-1. 把整个目录（`index.html`、`blog.html`、`post.html`、`404.html`、`css/`、`js/`）传到一个 GitHub 仓库
-2. 仓库 Settings → Pages → Source 选分支
-3. 网址变成 `https://你的用户名.github.io/仓库名/`
-
-**方式 B：腾讯云 COS（国内访问快）**
-1. 创建存储桶，上传整个目录
-2. 存储桶 → 概览 → 打开「静态网站」开关，复制访问域名
-
-**方式 C：Vercel**
-1. vercel.com 绑定 GitHub → New Project → 导入仓库 → Deploy
-
-想自定义域名：任意平台买一个（10~100 元/年），按文档做 CNAME 解析。
-GitHub Pages 和 COS 的静态站不用备案。
-
-## 设计参考（GitHub 上搜到的热门模板）
-
-- [bchiang7/v4](https://github.com/bchiang7/v4) · 8.2k star · 本页设计来源，深色 navy + 荧光绿
-- [cobiwave/simplefolio](https://github.com/cobiwave/simplefolio) · 14k star · 简洁渐变风格
-- [codewithsadee/vcard-personal-portfolio](https://github.com/codewithsadee/vcard-personal-portfolio) · 7.9k star · 纯 HTML/CSS 移动优先
-- [arifszn/gitprofile](https://github.com/arifszn/gitprofile) · 2.3k star · 输 GitHub 用户名自动生成（和本页的自动同步思路一致）
+```bash
+git add -A
+git commit -m "优化主页内容与排版：精选项目、两栏关于我、独立评论区"
+git push origin main
+```

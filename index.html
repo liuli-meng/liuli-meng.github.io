@@ -3,35 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>琉璃 · 个人主页</title>
-<meta name="description" content="琉璃的个人主页：开源项目、技术栈与关于我。">
+<title>琉璃 · 个人主页 | 工业机器人 · 安全挖掘 · 开源工具</title>
+<meta name="description" content="琉璃的个人主页：工业机器人技术在读，在补天 SRC 挖漏洞，喜欢写 IDE 扩展、仿真软件汉化和各类实用小工具。">
 <meta name="theme-color" content="#0a192f">
 <meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://liuli-meng.github.io/">
+<link rel="alternate" type="application/rss+xml" title="琉璃的博客 RSS" href="https://liuli-meng.github.io/rss.xml">
 <!-- 预连接 GitHub 数据接口，首页统计和仓库列表拉取更快 -->
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="preconnect" href="https://github-contributions-api.jogruber.de" crossorigin>
 <meta property="og:title" content="琉璃 · 个人主页">
-<meta property="og:description" content="大学生 / 比赛选手 / 爬虫与数据可视化玩家。开源项目与联系方式都在这里。">
+<meta property="og:description" content="工业机器人技术在读 · 补天 SRC 漏洞挖掘 · 开源小工具作者。项目与博客都在这里。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://liuli-meng.github.io/">
 <meta property="og:image" content="https://liuli-meng.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='36' font-weight='bold' fill='%2364ffda' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261230">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "琉璃",
+  "alternateName": "liuli-meng",
+  "url": "https://liuli-meng.github.io/",
+  "sameAs": ["https://github.com/liuli-meng"],
+  "knowsAbout": ["工业机器人", "PLC 编程", "Web 安全", "Python", "JavaScript"]
+}
+</script>
 </head>
 <body>
 
-<!-- 左侧社交栏（电脑端）。填好 B 站 uid 后可照 GitHub 这条加回 Bilibili 图标链接 -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- 左侧社交栏（电脑端） -->
 <div class="side side-left">
-  <a href="https://github.com/liuli-meng" target="_blank" rel="noopener" aria-label="GitHub">
-    <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  <a href="https://github.com/liuli-meng" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+  <a href="blog.html" aria-label="博客文章" title="博客文章">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+  </a>
+  <a href="rss.xml" target="_blank" rel="noopener" aria-label="RSS 订阅" title="RSS 订阅">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
   </a>
   <span class="side-line"></span>
 </div>
 
-<!-- 右侧邮箱栏（电脑端） -->
+<!-- 右侧邮箱栏（电脑端，文字由 main.js 按 CONFIG.email 同步） -->
 <div class="side side-right">
-  <a class="mono" href="mailto:lcyxzl@gmail.com">lcyxzl@gmail.com</a>
+  <a class="mono" href="mailto:lcyxzl@gmail.com" data-email data-email-text>lcyxzl@gmail.com</a>
   <span class="side-line"></span>
 </div>
 
@@ -61,8 +82,8 @@
         <h1 class="hero-name">琉璃</h1>
         <p class="hero-role mono" id="typewriter"></p>
         <p class="hero-desc">
-          活跃在各类比赛的赛场上，也喜欢和爬虫、数据打交道：抓取、清洗、做成看得懂的图表。
-          最近正把平时写的工具陆续搬上 GitHub。
+          工业机器人技术在读，平时在补天 SRC 挖漏洞，也喜欢给自己写点顺手的小工具：
+          从液压仿真软件汉化、IDE 上下文监控扩展到自动化脚本，把折腾过的东西做成能用的开源项目。
         </p>
         <div class="hero-actions">
           <a class="btn btn-green" href="#projects">查看我的项目</a>
@@ -70,18 +91,19 @@
         </div>
       </div>
       <div class="hero-code" aria-hidden="true">
-      <div class="code-bar"><span></span><span></span><span></span><em>liuli@github: ~</em></div>
-      <pre class="code-body mono"><span class="c-prompt">$</span> whoami
-琉璃 — 大学生 · 比赛选手
-<span class="c-prompt">$</span> cat interests.json
+        <div class="code-bar"><span></span><span></span><span></span><em>liuli@github: ~</em></div>
+        <pre class="code-body mono"><span class="c-prompt">$</span> whoami
+琉璃 — 工业机器人技术在读 · 安全与工具折腾
+<span class="c-prompt">$</span> cat focus.json
 {
-  "<span class="c-key">爬虫</span>": "抓取 · 清洗 · 入库",
-  "<span class="c-key">可视化</span>": "把数据画出来",
-  "<span class="c-key">比赛</span>": "各类赛场常客",
-  "<span class="c-key">开源</span>": "写点小工具自用"
+  "<span class="c-key">自动化</span>": "S7-1200/1500 · 梯形图 · G120",
+  "<span class="c-key">安全</span>": "补天 SRC · Web 漏洞挖掘",
+  "<span class="c-key">开源</span>": "IDE 扩展 · 汉化工具链 · Python",
+  "<span class="c-key">协同</span>": "Claude Code / Codex 写代码"
 }
-<span class="c-prompt">$</span> git log --oneline -1
-<span class="c-key">a023c77</span> 把想法做成能用的东西_</pre>
+<span class="c-prompt">$</span> cat motto.txt
+把想法做成能用的东西<span class="logo-cursor">_</span></pre>
+      </div>
     </div>
     <a class="hero-scroll" href="#stats" aria-label="向下滚动查看更多">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -97,7 +119,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-num mono" id="statStars">—</div>
-        <div class="stat-label">Stars</div>
+        <div class="stat-label">总 Star</div>
       </div>
       <div class="stat-card">
         <div class="stat-num mono" id="statFollowers">—</div>
@@ -105,7 +127,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-num mono" id="statContrib">—</div>
-        <div class="stat-label">年度贡献</div>
+        <div class="stat-label">今年贡献</div>
       </div>
     </div>
   </section>
@@ -114,10 +136,10 @@
   <section class="section" id="projects">
     <div class="section-inner">
       <h2 class="section-title"><span class="title-num mono">01.</span>开源项目</h2>
-      <p class="section-desc">探索我创建的开源作品</p>
+      <p class="section-desc">最近主要在写工具链、IDE 扩展和仿真软件本地化，点卡片看源码，带「演示」的可直接在线体验。</p>
       <div class="grid" id="repoGrid"><!-- 由 js/main.js 渲染 --></div>
       <div class="grid-more">
-        <a class="btn btn-ghost" id="githubLink" href="https://github.com/liuli-meng" target="_blank" rel="noopener">查看全部项目 ↗</a>
+        <a class="btn btn-ghost" id="githubLink" href="https://github.com/liuli-meng" target="_blank" rel="noopener">在 GitHub 查看全部 ↗</a>
       </div>
       <noscript><p class="section-desc" style="margin-top:16px;">项目列表由 JavaScript 渲染：请启用 JavaScript，或直接到 <a href="https://github.com/liuli-meng" target="_blank" rel="noopener">GitHub 主页</a>查看。</p></noscript>
     </div>
@@ -127,55 +149,109 @@
   <section class="section" id="about">
     <div class="section-inner">
       <h2 class="section-title"><span class="title-num mono">02.</span>关于我</h2>
-      <p class="about-text">
-        你好，我是琉璃，一名爱折腾的大学生。兴趣有点杂，方向却一致：把想法做成能用的东西——
-        可能是一段爬虫脚本、一张数据图表，也可能是一个顺手的小工具。作品都放在 GitHub 上，欢迎交流。
-      </p>
-      <h3 class="skill-group-title mono">最近在做 / what i do</h3>
-      <div class="doing-grid">
-        <div class="doing-item">
-          <span class="doing-num mono">01</span>
-          <div>
-            <h4 class="doing-title">爬虫与数据</h4>
-            <p class="doing-text">写爬虫和清洗脚本，把杂乱的数据变成看得懂的图表。</p>
+      <p class="section-desc">方向换了，做事方式没变：先搞懂原理，再做成能跑的东西。</p>
+      <div class="about-layout">
+        <div class="about-main">
+          <p class="about-text">
+            你好，我是琉璃。2026 年从大数据技术转到工业机器人技术，现在在企业订单班学 PLC、变频器和自动化产线；
+            课余在补天 SRC 做漏洞挖掘，也喜欢写代码给自己造工具。兴趣看着杂，其实是一条线：
+            工业现场、漏洞原理、AI 编程工具，都是把「搞不懂的黑盒」拆开弄明白，再顺手做成能用的东西。
+          </p>
+          <h3 class="skill-group-title mono">最近在做 / what i do</h3>
+          <div class="doing-grid">
+            <div class="doing-item">
+              <span class="doing-num mono">01</span>
+              <div>
+                <h4 class="doing-title">工业自动化</h4>
+                <p class="doing-text">西门子 S7-1200/1500 梯形图编程、TIA Portal V20 组态、G120 变频器与驱动器调试。</p>
+              </div>
+            </div>
+            <div class="doing-item">
+              <span class="doing-num mono">02</span>
+              <div>
+                <h4 class="doing-title">漏洞挖掘</h4>
+                <p class="doing-text">在补天 SRC 做实战挖洞，重点关注未授权访问、信息泄露、硬编码密钥与后台暴露。</p>
+              </div>
+            </div>
+            <div class="doing-item">
+              <span class="doing-num mono">03</span>
+              <div>
+                <h4 class="doing-title">开源工具链</h4>
+                <p class="doing-text">写 IDE 扩展、软件汉化增强脚本和软著文档工具，把自己的痛点做成别人也能用的项目。</p>
+              </div>
+            </div>
+            <div class="doing-item">
+              <span class="doing-num mono">04</span>
+              <div>
+                <h4 class="doing-title">AI 协同开发</h4>
+                <p class="doing-text">用 Claude Code、Codex 等 AI 编程工具做逆向分析、扩展开发和多语言本地化。</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="skill-group-title mono">技术栈 / tech stack</h3>
+          <div class="skill-chips">
+            <span class="chip">S7-1200 / S7-1500</span>
+            <span class="chip">TIA Portal V20</span>
+            <span class="chip">梯形图 LAD</span>
+            <span class="chip">G120 变频器</span>
+            <span class="chip">Python</span>
+            <span class="chip">JavaScript / Node.js</span>
+            <span class="chip">PowerShell</span>
+            <span class="chip">Web 安全 · 漏洞复现</span>
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">ADB · Android</span>
+            <span class="chip">Claude Code / Codex</span>
+            <span class="chip">LaTeX</span>
           </div>
         </div>
-        <div class="doing-item">
-          <span class="doing-num mono">02</span>
-          <div>
-            <h4 class="doing-title">各类比赛</h4>
-            <p class="doing-text">各类比赛的常客，赛场上边打边学。</p>
+
+        <aside class="about-side">
+          <div class="timeline-box">
+            <h3 class="skill-group-title mono">今年足迹 / 2026</h3>
+            <ol class="timeline">
+              <li class="tl-item">
+                <span class="tl-tag mono">开源</span>
+                <div>
+                  <h4 class="tl-title">工具链持续上新</h4>
+                  <p class="tl-text">发布 FluidSIM-P 汉化工具链，持续迭代 agl-context-pro 扩展。</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-tag mono">安全</span>
+                <div>
+                  <h4 class="tl-title">补天 SRC 提交首个漏洞</h4>
+                  <p class="tl-text">漏洞编号 QTVA-2026-10845878，开始系统性地做 Web 漏洞挖掘。</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-tag mono">专业</span>
+                <div>
+                  <h4 class="tl-title">转入工业机器人技术</h4>
+                  <p class="tl-text">从大数据技术转专业，进入企业订单班，主攻 PLC 与驱动控制。</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-tag mono">竞赛</span>
+                <div>
+                  <h4 class="tl-title">建模与双创</h4>
+                  <p class="tl-text">完成数学建模国赛 B 题、亚太赛 B 题论文与代码；双创项目获省赛推优。</p>
+                </div>
+              </li>
+            </ol>
           </div>
-        </div>
-        <div class="doing-item">
-          <span class="doing-num mono">03</span>
-          <div>
-            <h4 class="doing-title">工具折腾</h4>
-            <p class="doing-text">Android（ADB）、Node 环境，顺手写点提效小工具。</p>
-          </div>
-        </div>
-        <div class="doing-item">
-          <span class="doing-num mono">04</span>
-          <div>
-            <h4 class="doing-title">AI 提效</h4>
-            <p class="doing-text">用 Claude Code / Codex 等 AI 编程工具加速日常开发。</p>
-          </div>
-        </div>
+        </aside>
       </div>
+
       <div class="heatmap-box" id="heatmapBox" hidden>
-        <h3 class="skill-group-title mono">过去一年 / contributions</h3>
-        <div class="heatmap" id="heatmap" aria-label="GitHub 贡献热力图"></div>
-        <div class="heatmap-legend mono">少 <span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span> 多</div>
-      </div>
-      <h3 class="skill-group-title mono">技术栈 / tech stack</h3>
-      <div class="skill-chips">
-        <span class="chip">Python</span>
-        <span class="chip">JavaScript / Node.js</span>
-        <span class="chip">爬虫与数据清洗</span>
-        <span class="chip">数据可视化</span>
-        <span class="chip">Git / GitHub</span>
-        <span class="chip">ADB · Android 工具</span>
-        <span class="chip">AI 编程工具</span>
+        <h3 class="skill-group-title mono">过去一年 GitHub 贡献</h3>
+        <div class="heatmap-scroll">
+          <div class="heatmap-months mono" id="heatmapMonths" aria-hidden="true"></div>
+          <div class="heatmap" id="heatmap" aria-label="GitHub 贡献热力图"></div>
+        </div>
+        <div class="heatmap-legend mono">
+          <span class="hm-note" id="hmNote">缓存数据 · 实时接口可用时自动更新</span>
+          <span class="hm-scale">少 <span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span> 多</span>
+        </div>
       </div>
     </div>
   </section>
@@ -184,7 +260,7 @@
   <section class="section" id="blog">
     <div class="section-inner">
       <h2 class="section-title"><span class="title-num mono">03.</span>博客</h2>
-      <p class="section-desc">记录折腾过程中的笔记与思考</p>
+      <p class="section-desc">记录折腾过程中的笔记与踩坑</p>
       <div class="post-list" id="postList" data-limit="3"></div>
       <noscript><p class="section-desc" style="margin-top:16px;">文章列表由 JavaScript 渲染，请启用 JavaScript 后查看，或访问 <a href="blog.html">博客列表页</a>。</p></noscript>
       <div class="grid-more">
@@ -197,19 +273,23 @@
   <section class="section" id="contact">
     <div class="section-inner contact-box">
       <h2 class="section-title"><span class="title-num mono">04.</span>联系我</h2>
-      <p class="contact-big">有想法想聊聊，或者对我的项目感兴趣？</p>
-      <a class="btn btn-green btn-lg" href="mailto:lcyxzl@gmail.com">lcyxzl@gmail.com</a>
+      <p class="contact-big">有项目想交流，或者发现了我代码里的坑？</p>
+      <p class="contact-sub">欢迎发邮件，或者直接去 GitHub 提 Issue。</p>
+      <div class="hero-actions contact-actions">
+        <a class="btn btn-green btn-lg" href="mailto:lcyxzl@gmail.com" data-email data-email-text>lcyxzl@gmail.com</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/liuli-meng" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <p class="mono">© <span id="year">2026</span> 琉璃 · 手写 HTML/CSS/JS</p>
+  <p class="mono">© <span id="year">2026</span> 琉璃 · 手写 HTML/CSS/JS · 布局灵感 <a href="https://github.com/bchiang7/v4" target="_blank" rel="noopener">Brittany Chiang</a></p>
 </footer>
 
-<script src="js/posts.js"></script>
-<script src="js/blog.js"></script>
-<script src="js/main.js"></script>
+<script src="js/posts.js?v=20261230"></script>
+<script src="js/blog.js?v=20261230"></script>
+<script src="js/main.js?v=20261230"></script>
 </body>
 </html>

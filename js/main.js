@@ -1,43 +1,60 @@
-// ===== 在这里改成你的信息 =====
+// ===== 个人配置（改信息主要动这一块）=====
 const CONFIG = {
-  githubUser: 'liuli-meng',              // 你的 GitHub 用户名（2026-08-29 定名：琉璃+灵梦）
-  roles: ['大学生', '比赛选手', '爬虫与可视化玩家'],  // 首页打字机效果轮流显示的标签
+  githubUser: 'liuli-meng',
+  roles: ['工业机器人技术在读', '补天 SRC 漏洞挖掘', '开源小工具作者', 'AI 编程实践者'],
   github: 'https://github.com/liuli-meng',
-  bilibili: 'https://space.bilibili.com/你的uid',
-  email: 'lcyxzl@gmail.com'              // 2026-08-29 用户提供（gamil 笔误按 gmail 处理，若非此地址请纠正）
+  email: 'lcyxzl@gmail.com',            // 右侧竖排邮箱和底部按钮会自动同步这个地址
+  maxRepos: 6,                          // 首页展示的项目卡片数量
+  hideRepos: ['liuli-meng.github.io'],  // 不在「开源项目」里展示主页仓库本身
+  featuredRepos: [                      // 精选项目按此顺序排在最前面，未列出的按最近更新排后
+    'FluidSIM-P-zh_CN',
+    'agl-context-pro',
+    'ruanzhu-code-docx',
+    'kpl-manager',
+    'FileOrganizer',
+    'doudizhu-ai'
+  ]
 };
 
-// 各语言对应的 GitHub 圆点颜色（缺省用灰色）
+// 中文一句话简介：优先用它替代 GitHub 上的英文/过长 description，展示更统一
+const DESC_MAP = {
+  'FluidSIM-P-zh_CN': 'Festo FluidSIM-P 液压仿真软件汉化与增强工具：雅黑字体优化、元件库实时搜索、字节级校验',
+  'agl-context-pro': 'Antigravity IDE 上下文监控扩展：预算 / 对话 token / 官方额度三路同盯，零依赖，热查询约 20ms',
+  'ruanzhu-code-docx': '软著源代码文档一键生成与合规检查：自动页眉、每页 50 行、前 30+ 后 30 页、敏感信息清理',
+  'kpl-manager': 'KPL 俱乐部经营同人小游戏：转会谈判、青训、官方两段式 BP，单文件 HTML 双击即玩',
+  'FileOrganizer': 'Windows 文件自动整理工具（PowerShell）：支持 Dry Run 预览，确认无误再动手',
+  'doudizhu-ai': '基于快手 DouZero 的斗地主 AI 练手项目：环境部署、出牌编码解析与对局接入',
+  'github-apk-to-phone': '从 GitHub Releases 下载 APK 并通过 ADB 推送到手机安装的自动化 Skill'
+};
+
+// 各语言对应的圆点颜色（PowerShell 官方深蓝在深色底上看不清，换亮蓝）
 const LANG_COLORS = {
   Python: '#3572A5', Java: '#b07219', JavaScript: '#f1e05a',
   TypeScript: '#3178c6', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600',
   HTML: '#e34c26', CSS: '#563d7c', Vue: '#41b883', Go: '#00ADD8',
   Rust: '#dea584', PHP: '#4F5D95', Kotlin: '#A97BFF', Swift: '#F05138',
-  Dart: '#00B4AB', Shell: '#89e051', PowerShell: '#012456',
+  Dart: '#00B4AB', Shell: '#89e051', PowerShell: '#5391FE',
   'Jupyter Notebook': '#DA5B0B'
 };
 
-// GitHub 数据缓存：网页在无网络/受限环境下拉取失败时用它渲染，保证始终显示真实项目
-//（部署上线后正常联网会自动拉取最新数据，此缓存仅作兜底，可定期手动更新）
-// 2026-10-01 手动刷新：与 GitHub API 返回顺序一致（按 star 降序，star 相同按最近更新）
+// 离线/接口失败兜底数据（2026-12-30 与 GitHub API 对齐：8 个公开仓库，非 fork 总 star 4，年度贡献 265）
+// 页面打开会先用它秒开渲染，在线拉取成功后再自动替换为最新数据
 const REPO_FALLBACK = [
-  { name: 'doudizhu-ai', lang: 'Python', desc: '基于 DouZero 的斗地主 AI（Apache-2.0，参考 kwai/DouZero）', stars: 1, forks: 0, url: 'https://github.com/liuli-meng/doudizhu-ai' },
-  { name: 'FileOrganizer', lang: 'PowerShell', desc: 'C 盘文件自动整理工具（PowerShell）：按规则归类文件，支持 Dry Run 预览，整理 C 盘更安心', stars: 1, forks: 0, url: 'https://github.com/liuli-meng/FileOrganizer' },
-  { name: 'github-apk-to-phone', lang: '', desc: 'WorkBuddy skill: download APK from GitHub Releases and push to Android phone via adb', stars: 1, forks: 0, url: 'https://github.com/liuli-meng/github-apk-to-phone' },
-  { name: 'agl-context-pro', lang: 'JavaScript', desc: 'Antigravity IDE context monitor: budget (Rules/Skills) + conversation tokens + official quota, zero-dependency VSIX extension', stars: 0, forks: 0, url: 'https://github.com/liuli-meng/agl-context-pro' },
-  { name: 'kpl-manager', lang: 'JavaScript', desc: '王者电竞经理 · KPL 篇 —— KPL 俱乐部经营同人游戏：转会谈判 / 训练青训 / 官方两段式 BP / 联赛征程，单文件 HTML 双击即玩（非官方同人作品）', stars: 0, forks: 0, url: 'https://github.com/liuli-meng/kpl-manager' },
-  { name: 'liuli-meng.github.io', lang: 'JavaScript', desc: 'liuli personal site', stars: 0, forks: 0, url: 'https://github.com/liuli-meng/liuli-meng.github.io' }
+  { name: 'FluidSIM-P-zh_CN', lang: 'Python', desc: DESC_MAP['FluidSIM-P-zh_CN'], stars: 0, forks: 0, pushedAt: '2026-12-23T02:48:37Z', demo: '', url: 'https://github.com/liuli-meng/FluidSIM-P-zh_CN' },
+  { name: 'agl-context-pro', lang: 'JavaScript', desc: DESC_MAP['agl-context-pro'], stars: 0, forks: 0, pushedAt: '2026-12-17T02:44:47Z', demo: '', url: 'https://github.com/liuli-meng/agl-context-pro' },
+  { name: 'ruanzhu-code-docx', lang: 'Python', desc: DESC_MAP['ruanzhu-code-docx'], stars: 0, forks: 0, pushedAt: '2026-10-20T14:17:54Z', demo: '', url: 'https://github.com/liuli-meng/ruanzhu-code-docx' },
+  { name: 'kpl-manager', lang: 'JavaScript', desc: DESC_MAP['kpl-manager'], stars: 0, forks: 0, pushedAt: '2026-10-03T06:54:51Z', demo: 'https://liuli-meng.github.io/kpl-manager/', url: 'https://github.com/liuli-meng/kpl-manager' },
+  { name: 'FileOrganizer', lang: 'PowerShell', desc: DESC_MAP['FileOrganizer'], stars: 2, forks: 0, pushedAt: '2026-08-12T13:40:16Z', demo: '', url: 'https://github.com/liuli-meng/FileOrganizer' },
+  { name: 'doudizhu-ai', lang: 'Python', desc: DESC_MAP['doudizhu-ai'], stars: 1, forks: 0, pushedAt: '2026-08-13T11:09:08Z', demo: '', url: 'https://github.com/liuli-meng/doudizhu-ai' },
+  { name: 'github-apk-to-phone', lang: '', desc: DESC_MAP['github-apk-to-phone'], stars: 1, forks: 0, pushedAt: '2026-08-02T07:09:49Z', demo: '', url: 'https://github.com/liuli-meng/github-apk-to-phone' }
 ];
-const STATS_FALLBACK = { repos: 6, followers: 0, stars: 3, contrib: 188 };
+const STATS_FALLBACK = { repos: 8, followers: 0, stars: 4, contrib: 265 };
 
-// 没填 githubUser 时展示的占位项目（直接改这里就行）
-const PLACEHOLDER_REPOS = [
-  { name: '项目名称一', lang: 'Python', desc: '一句话说明这个项目做了什么、你在里面负责什么。比如「XX竞赛项目，负责数据采集与可视化」。', stars: 0, forks: 0, url: '#' },
-  { name: '项目名称二', lang: 'Vue', desc: '一句话说明这个项目做了什么。可以写上技术栈，比如「Vue3 + Flask 的 XX 系统」。', stars: 0, forks: 0, url: '#' },
-  { name: '项目名称三', lang: 'JavaScript', desc: '一句话说明这个项目做了什么。爬虫抓数据、清洗后做可视化分析的完整流程。', stars: 0, forks: 0, url: '#' },
-  { name: '项目名称四', lang: 'C++', desc: '一句话说明这个项目做了什么。想放更多项目就照着这个数组再加几行。', stars: 0, forks: 0, url: '#' },
-  { name: '项目名称五', lang: 'Python', desc: '一句话说明这个项目做了什么。不想要占位项目就把这个数组删空，或者换成真实的。', stars: 0, forks: 0, url: '#' }
-];
+// 2026-01-01 起连续 365 天的真实贡献缓存（levels 为热力等级，counts 为当日次数），
+// 第三方贡献接口不通时用它画热力图；接口通了自动替换为最新数据
+const HEATMAP_FALLBACK = { start: "2026-01-01",
+  levels: '00000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000001100000000000000021111002100010210122140122121110224100000000000010101000000000000000000000000000000000000010000000000000000000100000100000000',
+  counts: '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,3,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,3,6,2,2,0,0,9,1,0,0,0,6,0,13,2,0,4,15,13,3,27,0,5,11,9,3,15,4,2,2,0,17,14,34,6,0,0,0,0,0,0,0,0,0,0,0,0,4,0,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0' };
 
 // ===== 以下不用改 =====
 const STAR_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg>';
@@ -49,113 +66,231 @@ function esc(s) {
   ));
 }
 
+// 带超时的 fetch，避免第三方接口挂起时一直卡着不返回
+function fetchTimeout(url, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms || 8000);
+  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
+function timeAgo(iso) {
+  if (!iso) return '';
+  const diff = Date.now() - new Date(iso).getTime();
+  const days = Math.floor(diff / 86400000);
+  if (days <= 0) return '今天更新';
+  if (days < 30) return days + ' 天前更新';
+  const months = Math.floor(days / 30);
+  if (months < 12) return months + ' 个月前更新';
+  return new Date(iso).getFullYear() + ' 年更新';
+}
+
+// 精选优先排序，过滤隐藏仓库与 fork
+function pickRepos(list) {
+  const filtered = list.filter((r) => !r.fork && CONFIG.hideRepos.indexOf(r.name) === -1);
+  const order = CONFIG.featuredRepos;
+  return filtered
+    .map((r) => ({
+      name: r.name,
+      lang: r.language !== undefined ? (r.language || '') : (r.lang || ''),
+      desc: DESC_MAP[r.name] || r.description || r.desc || '（这个仓库还没有写简介）',
+      stars: r.stargazers_count !== undefined ? r.stargazers_count : (r.stars || 0),
+      forks: r.forks_count !== undefined ? r.forks_count : (r.forks || 0),
+      pushedAt: r.pushed_at || r.pushedAt || '',
+      demo: r.homepage || r.demo || '',
+      url: r.html_url || r.url
+    }))
+    .sort((a, b) => {
+      const ia = order.indexOf(a.name), ib = order.indexOf(b.name);
+      const ra = ia === -1 ? 999 : ia, rb = ib === -1 ? 999 : ib;
+      if (ra !== rb) return ra - rb;
+      return (b.pushedAt || '').localeCompare(a.pushedAt || '');
+    })
+    .slice(0, CONFIG.maxRepos);
+}
+
 function renderRepos(list) {
   const grid = document.getElementById('repoGrid');
+  if (!grid) return;
+  const featured = new Set(CONFIG.featuredRepos.slice(0, CONFIG.maxRepos));
   grid.innerHTML = '';
   list.forEach((r) => {
     const color = LANG_COLORS[r.lang] || '#8b949e';
     const langBadge = r.lang
       ? '<span class="card-lang"><span class="lang-dot" style="background:' + color + '"></span>' + esc(r.lang) + '</span>'
-      : '<span></span>';
+      : '';
     const card = document.createElement('article');
     card.className = 'card';
     card.innerHTML =
       '<div class="card-head">' +
-        langBadge +
+        '<span class="card-tags">' + langBadge +
+          (featured.has(r.name) ? '<span class="featured-pill mono">精选</span>' : '') +
+        '</span>' +
         '<span class="card-meta">' +
           '<span>' + STAR_ICON + esc(r.stars) + '</span>' +
           '<span>' + FORK_ICON + esc(r.forks) + '</span>' +
         '</span>' +
       '</div>' +
-      '<h3 class="card-title">' + esc(r.name) + '</h3>' +
+      '<h3 class="card-title"><a class="card-main-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></h3>' +
       '<p class="card-text">' + esc(r.desc) + '</p>' +
-      '<a class="card-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">查看项目 ↗</a>';
+      '<div class="card-foot">' +
+        '<span class="card-updated">' + esc(timeAgo(r.pushedAt)) + '</span>' +
+        '<span class="card-links">' +
+          (r.demo ? '<a class="card-demo" href="' + esc(r.demo) + '" target="_blank" rel="noopener">演示 ↗</a>' : '') +
+          '<span class="card-src mono">源码 ↗</span>' +
+        '</span>' +
+      '</div>';
     grid.appendChild(card);
   });
 }
 
-function setStats(repos, followers, stars, contrib) {
-  document.getElementById('statRepos').textContent = repos;
-  document.getElementById('statFollowers').textContent = followers;
-  document.getElementById('statStars').textContent = stars;
-  document.getElementById('statContrib').textContent = contrib;
+// 数字递增动画；非数字（如 '—'）直接显示
+function animateNum(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (typeof target !== 'number' || !isFinite(target) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = target;
+    return;
+  }
+  const duration = 650, start = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function setStats(repos, followers, stars, contrib, animate) {
+  if (animate) {
+    animateNum('statRepos', repos);
+    animateNum('statFollowers', followers);
+    animateNum('statStars', stars);
+    if (typeof contrib === 'number') animateNum('statContrib', contrib);
+    else document.getElementById('statContrib').textContent = contrib;
+  } else {
+    document.getElementById('statRepos').textContent = repos;
+    document.getElementById('statFollowers').textContent = followers;
+    document.getElementById('statStars').textContent = stars;
+    document.getElementById('statContrib').textContent = contrib;
+  }
 }
 
 async function fetchGitHub() {
   const user = CONFIG.githubUser;
-  const uRes = await fetch('https://api.github.com/users/' + user);
-  if (!uRes.ok) throw new Error('user not found');
+  // 用户信息与仓库列表互不依赖，并行请求；仓库数据先回来先画，不等第三方贡献接口
+  const [uRes, rRes] = await Promise.all([
+    fetchTimeout('https://api.github.com/users/' + user, 8000),
+    fetchTimeout('https://api.github.com/users/' + user + '/repos?per_page=100&type=owner&sort=pushed', 8000)
+  ]);
+  if (!uRes.ok) throw new Error('user fetch failed');
   const u = await uRes.json();
+  const repos = rRes.ok ? await rRes.json() : null;
+  if (!Array.isArray(repos)) throw new Error('repos fetch failed');
 
-  const rRes = await fetch('https://api.github.com/users/' + user + '/repos?per_page=100&sort=updated');
-  const repos = rRes.ok ? await rRes.json() : [];
   const own = repos.filter((r) => !r.fork);
   const totalStars = own.reduce((s, r) => s + r.stargazers_count, 0);
-  const top = [...own].sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 9);
-
-  let contrib = '—';
-  try {
-    const cRes = await fetch('https://github-contributions-api.jogruber.de/v4/' + user);
-    const c = await cRes.json();
-    // 接口返回 {"total": {"2026": 20}}，按年份取；个别旧格式 total 直接是数字
-    const t = c && c.total;
-    const y = String(new Date().getFullYear());
-    const n = typeof t === 'number' ? t : (t && typeof t[y] === 'number' ? t[y] : undefined);
-    if (typeof n === 'number') contrib = n;
-    // 同一份数据顺便画贡献热力图
-    if (c && Array.isArray(c.contributions)) renderHeatmap(c.contributions);
-  } catch (e) { /* 拿不到就显示 — */ }
-
-  setStats(u.public_repos, u.followers, totalStars, contrib);
-  renderRepos(top.map((r) => ({
-    name: r.name,
-    lang: r.language || '',
-    desc: r.description || '（这个仓库没有写简介）',
-    stars: r.stargazers_count,
-    forks: r.forks_count,
-    url: r.html_url
-  })));
+  setStats(u.public_repos, u.followers, totalStars, STATS_FALLBACK.contrib, true);
+  renderRepos(pickRepos(repos));
   document.getElementById('githubLink').href = CONFIG.github;
 }
 
-function fallback(stats, repos) {
-  setStats(stats.repos, stats.followers, stats.stars, stats.contrib);
-  renderRepos(repos);
+// 热力图兜底数组展开成 [{date, count, level}]（按本地时区逐日推算日期）
+function fallbackHeatmapDays() {
+  const counts = HEATMAP_FALLBACK.counts.split(',');
+  const levels = HEATMAP_FALLBACK.levels.split('');
+  const base = new Date(HEATMAP_FALLBACK.start + 'T00:00:00');
+  const out = [];
+  for (let i = 0; i < counts.length; i++) {
+    const d = new Date(base.getTime() + i * 86400000);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    out.push({ date: y + '-' + m + '-' + day, count: Number(counts[i]) || 0, level: Number(levels[i]) || 0 });
+  }
+  return out;
 }
 
-// GitHub 贡献热力图：按周分列（第一列按星期对齐留空），接口拿不到就不显示
+// 贡献热力图与 GitHub 仓库接口彻底独立：api.github.com 被限流 403 也不影响这里
+async function fetchContributions() {
+  try {
+    const cRes = await fetchTimeout('https://github-contributions-api.jogruber.de/v4/' + CONFIG.githubUser, 8000);
+    if (!cRes.ok) throw new Error('contrib failed');
+    const c = await cRes.json();
+    const t = c && c.total;
+    const y = String(new Date().getFullYear());
+    const n = typeof t === 'number' ? t : (t && typeof t[y] === 'number' ? t[y] : undefined);
+    if (typeof n === 'number') document.getElementById('statContrib').textContent = n;
+    if (c && Array.isArray(c.contributions) && c.contributions.length) {
+      renderHeatmap(c.contributions);
+      const note = document.getElementById('hmNote');
+      if (note) note.hidden = true;
+    }
+  } catch (e) { /* 拉不到实时数据就保留本地缓存热力图和提示 */ }
+}
+
+// GitHub 贡献热力图：按周分列（第一列按星期对齐留空），带月份标签
 function renderHeatmap(days) {
   const wrap = document.getElementById('heatmap');
+  const monthsEl = document.getElementById('heatmapMonths');
   const box = document.getElementById('heatmapBox');
   if (!wrap || !box || !days.length) return;
   const pad = new Date(days[0].date + 'T00:00:00').getDay();
-  let html = '';
-  for (let i = 0; i < pad; i++) html += '<span class="hm-cell"></span>';
-  days.forEach((d) => {
-    const lv = Math.min(4, Math.max(0, d.level | 0));
-    html += '<span class="hm-cell l' + lv + '" title="' + esc(d.date) + ' · ' + esc(d.count) + ' 次贡献"></span>';
-  });
+  const totalCols = Math.ceil((pad + days.length) / 7);
+  let html = '', monthsHtml = '';
+  const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  let lastMonth = -1;
+
+  for (let col = 0; col < totalCols; col++) {
+    const firstIdx = col * 7 - pad;
+    const firstDate = days[Math.max(0, firstIdx)];
+    const m = firstDate ? new Date(firstDate.date + 'T00:00:00').getMonth() : -1;
+    // 月份变化且当月第一周不紧贴上一标签（至少隔 2 列）时放标签
+    if (m !== lastMonth) {
+      monthsHtml += '<span class="hm-month-label">' + monthNames[m] + '</span>';
+      lastMonth = m;
+    } else {
+      monthsHtml += '<span class="hm-month-spacer"></span>';
+    }
+    for (let row = 0; row < 7; row++) {
+      const idx = col * 7 + row - pad;
+      const d = days[idx];
+      if (!d) {
+        html += '<span class="hm-cell hm-empty"></span>';
+        continue;
+      }
+      const lv = Math.min(4, Math.max(0, d.level | 0));
+      html += '<span class="hm-cell l' + lv + '" title="' + esc(d.date) + ' · ' + esc(d.count) + ' 次贡献"></span>';
+    }
+  }
   wrap.innerHTML = html;
+  if (monthsEl) {
+    monthsEl.style.gridTemplateColumns = 'repeat(' + totalCols + ', 11px)';
+    monthsEl.innerHTML = monthsHtml;
+  }
   box.hidden = false;
 }
 
-// 链接兜底
-document.querySelectorAll('a[href="https://github.com/你的用户名"]').forEach((a) => { a.href = CONFIG.github; });
-document.querySelectorAll('a[href="https://space.bilibili.com/你的uid"]').forEach((a) => { a.href = CONFIG.bilibili; });
-document.querySelectorAll('a[href^="mailto:"]').forEach((a) => { a.href = 'mailto:' + CONFIG.email; });
+// 邮箱链接与显示文字统一按 CONFIG.email 同步
+document.querySelectorAll('a[data-email], a[href^="mailto:"]').forEach((a) => {
+  a.href = 'mailto:' + CONFIG.email;
+  if (a.hasAttribute('data-email-text')) a.textContent = CONFIG.email;
+});
 document.getElementById('githubLink').href = CONFIG.github;
 
+// 先用本地兜底数据秒开渲染（含热力图），联网成功后再刷新
+setStats(STATS_FALLBACK.repos, STATS_FALLBACK.followers, STATS_FALLBACK.stars, STATS_FALLBACK.contrib, false);
+renderRepos(pickRepos(REPO_FALLBACK));
+renderHeatmap(fallbackHeatmapDays());
 if (CONFIG.githubUser) {
-  fetchGitHub().catch(() => fallback(STATS_FALLBACK, REPO_FALLBACK));
-} else {
-  fallback({ repos: '—', followers: '—', stars: '—', contrib: '—' }, PLACEHOLDER_REPOS);
+  fetchGitHub().catch(() => { /* 已用兜底数据渲染 */ });
+  fetchContributions();
 }
 
 // ===== 打字机效果 =====
 function typewriter() {
   const el = document.getElementById('typewriter');
   if (!el || !CONFIG.roles.length) return;
-  // 系统开了"减少动态效果"就直接显示完整标签，不打字
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     el.textContent = CONFIG.roles[0];
     return;
@@ -169,7 +304,7 @@ function typewriter() {
       el.textContent = word.slice(0, charIdx);
       if (charIdx === word.length) {
         deleting = true;
-        setTimeout(tick, 1600);
+        setTimeout(tick, 1800);
         return;
       }
       setTimeout(tick, 110);
@@ -179,18 +314,17 @@ function typewriter() {
       if (charIdx === 0) {
         deleting = false;
         roleIdx = (roleIdx + 1) % CONFIG.roles.length;
-        setTimeout(tick, 400);
+        setTimeout(tick, 450);
         return;
       }
-      setTimeout(tick, 55);
+      setTimeout(tick, 50);
     }
   }
   tick();
 }
 typewriter();
 
-// ===== 页面交互（导航滚动阴影/移动端菜单在全站共用的 js/blog.js 里）=====
-
+// ===== 滚动入场与导航高亮 =====
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -200,41 +334,44 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.06 }
 );
 
 document.querySelectorAll('.section').forEach((el) => {
   el.classList.add('reveal');
   observer.observe(el);
 });
-
-// 导航高亮：滚动到哪个区块，对应菜单项就亮起来
-const navAnchors = [...document.querySelectorAll('.nav-links a')];
-const spy = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      navAnchors.forEach((a) =>
-        a.classList.toggle('active', a.getAttribute('href') === '#' + id)
-      );
-    });
-  },
-  { rootMargin: '-40% 0px -55% 0px' }
-);
-['projects', 'about', 'blog', 'contact'].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) spy.observe(el);
+// 点击页内导航立即显示目标区块，避免平滑滚动途中动画未触发
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', () => {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target && target.classList.contains('section')) target.classList.add('visible');
+  });
 });
-// 回到首屏时取消高亮
-const heroEl = document.querySelector('.hero');
-if (heroEl) {
-  const heroSpy = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach((a) => a.classList.remove('active'));
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  heroSpy.observe(heroEl);
+
+const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+if (navAnchors.length) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px' }
+  );
+  ['projects', 'about', 'blog', 'contact'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) {
+    const heroSpy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) navAnchors.forEach((a) => a.classList.remove('active'));
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    heroSpy.observe(heroEl);
+  }
 }

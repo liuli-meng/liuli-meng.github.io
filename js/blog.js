@@ -1,4 +1,4 @@
-// ===== 博客页面共用逻辑（依赖 js/posts.js 的 window.POSTS）=====
+// ===== 博客与全站导航共用逻辑（依赖 js/posts.js 的 window.POSTS）=====
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => (
@@ -15,9 +15,9 @@ function postHref(slug) {
 }
 
 // ===== 文章评论（giscus，数据存在 GitHub Discussions 里）=====
-// 仓库已开启 Discussions 并建好配置；唯一手动步骤：在 https://github.com/apps/giscus
-// 安装 App 并授权 liuli-meng.github.io 仓库，评论才会真正可用。
-// 不想要评论就把 enabled 改为 false。
+// 注意：用 specific 映射 + 每篇独立 term（slug），避免 post.html?slug=A 和 ?slug=B
+// 因为 pathname 都是 /post.html 而串到同一个评论区。
+// 唯一手动前提：在 https://github.com/apps/giscus 给本仓库安装 App。不想要评论把 enabled 改 false。
 const COMMENTS = {
   enabled: true,
   repo: 'liuli-meng/liuli-meng.github.io',
@@ -26,7 +26,7 @@ const COMMENTS = {
   categoryId: 'DIC_kwDOUIApB84DE_Jt',
 };
 
-function setupComments() {
+function setupComments(slug) {
   const box = document.getElementById('comments');
   if (!box || box.hasChildNodes()) return;
   const s = document.createElement('script');
@@ -37,8 +37,9 @@ function setupComments() {
   s.setAttribute('data-repo-id', COMMENTS.repoId);
   s.setAttribute('data-category', COMMENTS.category);
   s.setAttribute('data-category-id', COMMENTS.categoryId);
-  s.setAttribute('data-mapping', 'pathname');
-  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-mapping', 'specific');
+  s.setAttribute('data-term', 'post/' + slug);
+  s.setAttribute('data-strict', '1');
   s.setAttribute('data-reactions-enabled', '1');
   s.setAttribute('data-emit-metadata', '0');
   s.setAttribute('data-input-position', 'top');
@@ -54,23 +55,44 @@ function setupComments() {
   box.appendChild(s);
 }
 
-// 渲染文章列表（limit 传数字则只显示前几篇，首页用）
-function renderPostList(el, limit) {
+// 渲染文章列表（limit 传数字则只显示前几篇；tag 传入字符串则只显示该标签文章）
+function renderPostList(el, limit, tag) {
   if (!el) return;
-  const list = limit ? sortedPosts().slice(0, limit) : sortedPosts();
+  let all = sortedPosts();
+  if (tag) all = all.filter((p) => (p.tags || []).includes(tag));
+  const list = limit ? all.slice(0, limit) : all;
   el.innerHTML = '';
   if (!list.length) {
-    el.innerHTML = '<p class="post-excerpt">还没有文章，去 js/posts.js 里写第一篇吧。</p>';
+    el.innerHTML = '<p class="post-excerpt">这个标签下暂时没有文章。</p>';
     return;
   }
   list.forEach((p) => {
     const item = document.createElement('article');
     item.className = 'post-item';
     item.innerHTML =
-      '<div class="post-meta mono"><time>' + esc(p.date) + '</time><span>' + esc(p.tags.join(' · ')) + '</span></div>' +
+      '<div class="post-meta mono"><time>' + esc(p.date) + '</time><span>' + esc((p.tags || []).join(' · ')) + '</span></div>' +
       '<h3 class="post-title"><a href="' + postHref(p.slug) + '">' + esc(p.title) + '</a></h3>' +
       '<p class="post-excerpt">' + esc(p.excerpt) + ' <a class="more" href="' + postHref(p.slug) + '">阅读全文 →</a></p>';
     el.appendChild(item);
+  });
+}
+
+// 博客列表页标签筛选
+function setupTagFilter(listEl) {
+  const bar = document.getElementById('tagFilter');
+  if (!bar) return;
+  const counts = new Map();
+  sortedPosts().forEach((p) => (p.tags || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+  if (!counts.size) return;
+  const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  bar.innerHTML = '<button type="button" class="filter-chip active" data-tag="">全部</button>' +
+    tags.map(([t, n]) => '<button type="button" class="filter-chip" data-tag="' + esc(t) + '">' + esc(t) + ' <span class="mono">' + n + '</span></button>').join('');
+  bar.hidden = false;
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-chip');
+    if (!btn) return;
+    bar.querySelectorAll('.filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
+    renderPostList(listEl, undefined, btn.dataset.tag || undefined);
   });
 }
 
@@ -89,7 +111,6 @@ function renderPostPage() {
   }
   document.title = post.title + ' · 琉璃';
   titleEl.textContent = post.title;
-  document.getElementById('postMeta').textContent = post.date + ' · ' + post.tags.join(' / ');
   const body = document.getElementById('postBody');
   body.innerHTML = post.content;
 
@@ -145,7 +166,6 @@ function renderPostPage() {
         await navigator.clipboard.writeText(text);
         btn.textContent = '已复制 ✓';
       } catch (e) {
-        // 降级：file:// 等非安全上下文下新剪贴板 API 不可用，走 execCommand
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -165,19 +185,24 @@ function renderPostPage() {
     wrap.appendChild(btn);
   });
 
-  // 动态更新分享卡片信息
+  // 动态更新 meta / 分享卡片信息 / canonical
+  const pageUrl = 'https://liuli-meng.github.io/post.html?slug=' + encodeURIComponent(post.slug);
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDesc = document.querySelector('meta[property="og:description"]');
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const canonical = document.querySelector('link[rel="canonical"]');
   if (ogTitle) ogTitle.setAttribute('content', post.title);
   if (ogDesc) ogDesc.setAttribute('content', post.excerpt);
-  const ogUrl = document.querySelector('meta[property="og:url"]');
-  if (ogUrl) ogUrl.setAttribute('content', 'https://liuli-meng.github.io/post.html?slug=' + encodeURIComponent(post.slug));
+  if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+  if (metaDesc) metaDesc.setAttribute('content', post.excerpt);
+  if (canonical) canonical.setAttribute('href', pageUrl);
 
-  // 评论区（giscus）
-  if (COMMENTS.enabled) setupComments();
+  // 评论区（按文章 slug 独立）
+  if (COMMENTS.enabled) setupComments(post.slug);
 }
 
-// 目录高亮：滚动到哪一节，目录里对应项亮起
+// 目录高亮
 function setupTocSpy(heads, tocLinks) {
   const links = [...tocLinks.querySelectorAll('a')];
   if (!links.length) return;
@@ -195,7 +220,7 @@ function setupTocSpy(heads, tocLinks) {
   heads.forEach((h) => spy.observe(h));
 }
 
-// 返回顶部按钮（滚动一段距离后出现）
+// 返回顶部按钮
 function setupBackTop() {
   const btn = document.getElementById('backTop');
   if (!btn) return;
@@ -206,30 +231,45 @@ function setupBackTop() {
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-// ===== 全站导航：滚动阴影 + 移动端菜单（三个页面共用，主页的区块高亮仍由 main.js 负责）=====
+// ===== 全站导航：滚动阴影 + 顶部进度条 + 移动端菜单 =====
 const siteNav = document.getElementById('nav');
-if (siteNav) {
-  window.addEventListener('scroll', () => {
-    siteNav.classList.toggle('scrolled', window.scrollY > 30);
-  }, { passive: true });
-}
+const progressBar = document.getElementById('scrollProgress');
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    if (siteNav) siteNav.classList.toggle('scrolled', y > 30);
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    }
+    scrollTicking = false;
+  });
+}, { passive: true });
 
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 if (navToggle && navLinks) {
+  const closeMenu = () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  };
   navToggle.addEventListener('click', () => {
     const open = navLinks.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(open));
   });
-  navLinks.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    })
-  );
+  navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  // 点击菜单外部或按 Esc 收起
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('open') && !e.target.closest('.nav')) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
 }
 
-// 按当前页面自动分派：有 postBody 就是阅读页，否则渲染列表（容器可带 data-limit 限制篇数）
 document.addEventListener('DOMContentLoaded', () => {
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -241,6 +281,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPostPage();
   } else {
     const el = document.getElementById('postList');
-    if (el) renderPostList(el, el.dataset.limit ? Number(el.dataset.limit) : undefined);
+    if (el) {
+      renderPostList(el, el.dataset.limit ? Number(el.dataset.limit) : undefined);
+      if (!el.dataset.limit) setupTagFilter(el);
+    }
   }
 });
