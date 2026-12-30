@@ -5,20 +5,21 @@ const CONFIG = {
   github: 'https://github.com/liuli-meng',
   email: 'lcyxzl@gmail.com',            // 右侧竖排邮箱和底部按钮会自动同步这个地址
   maxRepos: 6,                          // 首页展示的项目卡片数量
-  hideRepos: ['liuli-meng.github.io'],  // 不在「开源项目」里展示主页仓库本身
+  hideRepos: ['liuli-meng.github.io', 'liuli-meng'],  // 不在「开源项目」里展示主页/Profile 仓库本身
   featuredRepos: [                      // 精选项目按此顺序排在最前面，未列出的按最近更新排后
     'FluidSIM-P-zh_CN',
+    'rs485-modbus-collector',
     'agl-context-pro',
     'ruanzhu-code-docx',
     'kpl-manager',
-    'FileOrganizer',
-    'doudizhu-ai'
+    'FileOrganizer'
   ]
 };
 
 // 中文一句话简介：优先用它替代 GitHub 上的英文/过长 description，展示更统一
 const DESC_MAP = {
-  'FluidSIM-P-zh_CN': 'Festo FluidSIM-P 液压仿真软件汉化与增强工具：雅黑字体优化、元件库实时搜索、字节级校验',
+  'FluidSIM-P-zh_CN': 'Festo FluidSIM-P 气动仿真软件汉化与增强工具：雅黑字体优化、元件库实时搜索、字节级校验',
+  'rs485-modbus-collector': 'RS485 Modbus-RTU 多传感器采集上位机：动态仪表盘、SQLite、CSV 导出与无硬件模拟演示，附免安装 exe',
   'agl-context-pro': 'Antigravity IDE 上下文监控扩展：预算 / 对话 token / 官方额度三路同盯，零依赖，热查询约 20ms',
   'ruanzhu-code-docx': '软著源代码文档一键生成与合规检查：自动页眉、每页 50 行、前 30+ 后 30 页、敏感信息清理',
   'kpl-manager': 'KPL 俱乐部经营同人小游戏：转会谈判、青训、官方两段式 BP，单文件 HTML 双击即玩',
@@ -37,10 +38,11 @@ const LANG_COLORS = {
   'Jupyter Notebook': '#DA5B0B'
 };
 
-// 离线/接口失败兜底数据（2026-12-30 与 GitHub API 对齐：8 个公开仓库，非 fork 总 star 4，年度贡献 265）
+// 离线/接口失败兜底数据（2026-12-30 与 GitHub API 对齐：10 个公开仓库，非 fork 总 star 4，年度贡献 265）
 // 页面打开会先用它秒开渲染，在线拉取成功后再自动替换为最新数据
 const REPO_FALLBACK = [
-  { name: 'FluidSIM-P-zh_CN', lang: 'Python', desc: DESC_MAP['FluidSIM-P-zh_CN'], stars: 0, forks: 0, pushedAt: '2026-12-23T02:48:37Z', demo: '', url: 'https://github.com/liuli-meng/FluidSIM-P-zh_CN' },
+  { name: 'FluidSIM-P-zh_CN', lang: 'Python', desc: DESC_MAP['FluidSIM-P-zh_CN'], stars: 0, forks: 0, pushedAt: '2026-12-30T02:44:00Z', demo: '', url: 'https://github.com/liuli-meng/FluidSIM-P-zh_CN' },
+  { name: 'rs485-modbus-collector', lang: 'Python', desc: DESC_MAP['rs485-modbus-collector'], stars: 0, forks: 0, pushedAt: '2026-12-30T02:50:00Z', demo: '', url: 'https://github.com/liuli-meng/rs485-modbus-collector' },
   { name: 'agl-context-pro', lang: 'JavaScript', desc: DESC_MAP['agl-context-pro'], stars: 0, forks: 0, pushedAt: '2026-12-17T02:44:47Z', demo: '', url: 'https://github.com/liuli-meng/agl-context-pro' },
   { name: 'ruanzhu-code-docx', lang: 'Python', desc: DESC_MAP['ruanzhu-code-docx'], stars: 0, forks: 0, pushedAt: '2026-10-20T14:17:54Z', demo: '', url: 'https://github.com/liuli-meng/ruanzhu-code-docx' },
   { name: 'kpl-manager', lang: 'JavaScript', desc: DESC_MAP['kpl-manager'], stars: 0, forks: 0, pushedAt: '2026-10-03T06:54:51Z', demo: 'https://liuli-meng.github.io/kpl-manager/', url: 'https://github.com/liuli-meng/kpl-manager' },
@@ -48,7 +50,7 @@ const REPO_FALLBACK = [
   { name: 'doudizhu-ai', lang: 'Python', desc: DESC_MAP['doudizhu-ai'], stars: 1, forks: 0, pushedAt: '2026-08-13T11:09:08Z', demo: '', url: 'https://github.com/liuli-meng/doudizhu-ai' },
   { name: 'github-apk-to-phone', lang: '', desc: DESC_MAP['github-apk-to-phone'], stars: 1, forks: 0, pushedAt: '2026-08-02T07:09:49Z', demo: '', url: 'https://github.com/liuli-meng/github-apk-to-phone' }
 ];
-const STATS_FALLBACK = { repos: 8, followers: 0, stars: 4, contrib: 265 };
+const STATS_FALLBACK = { repos: 10, followers: 0, stars: 4, contrib: 265 };
 
 // 2026-01-01 起连续 365 天的真实贡献缓存（levels 为热力等级，counts 为当日次数），
 // 第三方贡献接口不通时用它画热力图；接口通了自动替换为最新数据
